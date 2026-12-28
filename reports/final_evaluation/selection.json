@@ -1,0 +1,10 @@
+{
+  "reviews": {
+    "primary": "DeBERTa-v3",
+    "cpu_fallback": "Logistic regression"
+  },
+  "sentences": {
+    "primary": "DistilBERT",
+    "cpu_fallback": "Linear SVM"
+  }
+}

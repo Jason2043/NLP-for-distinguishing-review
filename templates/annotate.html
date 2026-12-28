@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airline reviews · Human validation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f6;color:#142d3b;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main,header>div{width:min(920px,92%);margin:auto}header{background:#102e3d;color:white}header>div,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header>div{padding:17px 0}header strong{font-size:17px;letter-spacing:-.3px}header svg{vertical-align:middle;margin-right:10px}
+a{color:inherit;text-underline-offset:4px}header a{color:#d4eeec;font-size:14px}
+main{padding:30px 0}h1{font-size:27px;letter-spacing:-.9px;margin:0 0 2px}small,.muted{color:#546b78;font-size:14px}b{font-weight:600}
+progress{width:100%;height:7px;appearance:none;border:0;display:block;margin:16px 0 20px}progress::-webkit-progress-bar{background:#dde5e7;border-radius:8px}progress::-webkit-progress-value{background:#087d70;border-radius:8px}
+section{padding:30px 34px 25px;background:white;border-radius:18px;border:1px solid #dae2e5;box-shadow:0 4px 14px #23394206}
+.tag{font-weight:650;font-size:12px;letter-spacing:1.5px;color:#087364;text-transform:uppercase}
+blockquote{margin:24px 0 30px;font:clamp(22px,3vw,30px)/1.4 Georgia,serif;overflow-wrap:anywhere}
+button,select,textarea{font:inherit;color:inherit;border:1px solid #d1dcdf;background:white;border-radius:9px;padding:9px 14px}button,select{cursor:pointer}
+button:hover:not(:disabled),button[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor}button:disabled{opacity:.45;cursor:default}
+#buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 15px}#buttons button{padding:16px 12px;font-weight:600;font-size:17px}kbd{font:13px ui-monospace,monospace;background:#ffffffa6;border:1px solid #23394230;border-radius:5px;padding:2px 6px;margin-right:7px}
+.neg{color:#9f3729;background:#fff1ed;border-color:#f4c3b8}.neu{color:#334f7c;background:#edf3ff;border-color:#c7d6f3}.pos{color:#086756;background:#e4f7f1;border-color:#b1e1d5}
+.actions{display:flex;gap:10px;flex-wrap:wrap}textarea{width:100%;resize:vertical;display:block;margin:18px 0 0;padding:11px 14px}
+nav{padding:16px 0}nav button{font-size:14px}#status{color:#146957}#error{color:#a22211}details{border-top:1px solid #d9e2e5;padding:15px 0}summary{font-weight:600;cursor:pointer}
+[hidden]{display:none!important}@media(max-width:640px){main{padding:18px 0}section{padding:20px}#buttons{grid-template-columns:1fr;gap:6px}#buttons button{padding:10px}h1{font-size:22px}.row,nav{gap:8px}header>div{padding:12px 0}}
+</style>
+<header><div><strong><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#6be0c6" rx="9"/><path fill="#102e3d" d="M4 15 14 13 20 5 23 5 20 13 26 13Q30 15 26 17L20 17 23 26 20 26 14 17 7 18Z" transform="rotate(-28 16 16)"/></svg>Airline reviews</strong><a href="/export">Download labels ↓</a></div></header>
+<main>
+<div class="row"><div><h1>Sentence annotation</h1><span class="muted">Judge the passenger’s attitude from this sentence alone.</span></div><select id="filter" aria-label="Review queue"><option value="todo">Unseen</option><option value="mixed">Mixed</option><option value="skipped">Skipped</option><option value="done">Labeled</option><option value="all">All sentences</option></select></div>
+<br><div class="row"><b id="progress">Loading…</b><small id="counts"></small></div><progress id="bar" value="0" max="1000" aria-label="Labeled"></progress>
+<div role="alert" id="error"></div>
+<section id="card" hidden>
+<div class="row"><span class="tag" id="number"></span><small id="chosen"></small></div>
+<blockquote id="text"></blockquote>
+<b>What sentiment does it express?</b>
+<div id="buttons"><button class="neg" data-choice="negative"><kbd>1</kbd>Negative</button><button class="neu" data-choice="neutral"><kbd>2</kbd>Neutral</button><button class="pos" data-choice="positive"><kbd>3</kbd>Positive</button></div>
+<div class="actions"><button data-choice="mixed"><kbd>4</kbd>Mixed / unclear</button><button data-choice="skipped"><kbd>5</kbd>Skip</button></div>
+<textarea id="notes" rows="1" maxlength="2000" placeholder="Optional note · saves with your choice" aria-label="Optional annotation note"></textarea>
+</section>
+<section id="empty" hidden><h2 id="message"></h2><p>Switch queues above to revisit earlier choices.</p><button id="resume">Go to unseen</button></section>
+<nav><div class="actions"><button id="undo" disabled>↶ Undo</button><button id="prev">← Previous</button><button id="next">Next →</button></div><small role="status" id="status"></small></nav>
+<details><summary>Labeling guide & shortcuts</summary>
+<p>Choose the dominant attitude toward the airline experience. Ignore the airline’s reputation. A sentence can describe a problem without using an emotional word.</p>
+<p><b>1 · Negative</b> — A complaint or dissatisfaction. “Our bags never arrived.”<br>
+<b>2 · Neutral</b> — Factual information without an opinion. “Boarding began at noon.”<br>
+<b>3 · Positive</b> — Praise or satisfaction. “The crew made our flight enjoyable.”<br>
+<b>4 · Mixed / unclear</b> — Equally strong opposing opinions, or insufficient context.<br>
+<b>5 · Skip</b> — Defer a decision. Use a note for malformed or incomplete text.</p>
+<p>Only the first three choices count toward evaluation. Every choice saves locally. Use the menu to revisit items. Use the arrow keys to move without labeling and Ctrl or ⌘ + Z to undo the last change in this session. Press Escape to leave the notes field.</p></details>
+</main>
+<script>
+const $=id=>document.getElementById(id), buttons=[...document.querySelectorAll('[data-choice]')],labels=['negative','neutral','positive'],historyStack=[];
+let items=[],version,current=-1,busy=false,queue=[];
+const matches=(row,f)=>f==='all'||(f==='done'?labels.includes(row.choice):f==='todo'?!row.choice:row.choice===f);
+function render(start=0){
+ const f=$('filter').value;
+ for(const o of $('filter').options){o.dataset.title??=o.textContent;o.textContent=o.dataset.title+' ('+items.filter(r=>matches(r,o.value)).length+')'}
+ queue=items.flatMap((r,i)=>matches(r,f)?[i]:[]);
+ current=queue.find(i=>i>=start)??queue[0]??-1;
+ const n=k=>items.filter(r=>matches(r,k)).length;
+ $('progress').textContent=n('done')+' of '+items.length.toLocaleString()+' labeled';
+ $('counts').textContent=n('todo')+' unseen  ·  '+n('mixed')+' mixed  ·  '+n('skipped')+' skipped';
+ $('bar').max=items.length;$('bar').value=n('done');
+ $('undo').disabled=!historyStack.length;
+ $('prev').disabled=$('next').disabled=queue.length<2;
+ $('empty').hidden=current>=0;$('card').hidden=current<0;
+ if(current<0){$('message').textContent=n('done')===items.length?'All sentences labeled.':'No items in this queue.';return}
+ let r=items[current];$('number').textContent='Sentence '+String(current+1).padStart(4,'0');
+ $('chosen').textContent=r.choice?'Saved as '+r.choice:'Awaiting judgment';
+ $('text').textContent=r.text;$('notes').value=r.notes;
+ buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.choice===r.choice))
+}
+async function save(choice,undo=false){
+ if(busy||(!undo&&current<0)||(undo&&!historyStack.length))return;
+ const action=undo?historyStack.at(-1):null,i=undo?action.i:current,r=items[i];
+ if(undo&&!canLeave())return;
+ const next={id:r.id,choice:undo?action.choice:choice,notes:undo?action.notes:$('notes').value,version};
+ busy=true;$('filter').disabled=true;$('notes').disabled=true;$('error').textContent='';$('status').textContent='Saving…';
+ try{
+  const response=await fetch('/api/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(next)});
+  if(!response.ok)throw Error(response.status===409?'Another edit was saved. Reload the page.':'Save failed. Check the local server and retry.');
+  version=(await response.json()).version;
+  if(undo){historyStack.pop();$('filter').value=action.filter}else historyStack.push({i,choice:r.choice,notes:r.notes,filter:$('filter').value});
+  Object.assign(r,{choice:next.choice,notes:next.notes});render(undo?i:i+1);
+  $('status').textContent=undo?'Last choice undone':'Saved locally · '+items[i].choice;
+ }catch(e){$('error').textContent=e.message;$('status').textContent='Not saved'}
+ finally{busy=false;$('filter').disabled=false;$('notes').disabled=false}
+}
+function dirty(){return current>=0&&$('notes').value!==items[current].notes}
+function canLeave(){return !dirty()||confirm('Discard the unsaved note?')}
+function move(step){if(!busy&&queue.length>1&&canLeave())render(queue[(queue.indexOf(current)+step+queue.length)%queue.length])}
+buttons.forEach(b=>b.onclick=()=>save(b.dataset.choice));
+$('undo').onclick=()=>save('',true);$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+let previousFilter='todo';
+$('filter').onfocus=()=>previousFilter=$('filter').value;
+$('filter').onchange=()=>{if(!canLeave())$('filter').value=previousFilter;else render();$('filter').blur()};
+$('resume').onclick=()=>{$('filter').value='todo';render()};
+window.onbeforeunload=e=>{if(busy||dirty()){e.preventDefault();e.returnValue=''}};
+document.onkeydown=e=>{
+ if(e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT'){if(e.key==='Escape')e.target.blur();return}
+ if(e.repeat||busy)return;
+ if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();save('',true);return}
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(/^[1-5]$/.test(e.key)){e.preventDefault();save(buttons[Number(e.key)-1].dataset.choice)}
+ if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)
+};
+fetch('/api/queue').then(r=>r.json()).then(data=>{items=data.items;version=data.version;render();$('status').textContent='Ready · choices save automatically'}).catch(()=>{$('error').textContent='Cannot load the queue. Restart the local server.'});
+</script></html>

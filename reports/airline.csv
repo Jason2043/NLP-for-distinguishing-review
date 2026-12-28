@@ -1,0 +1,11 @@
+airline,reviews,recommended_pct,mean_rating,median_words
+Air France,798,40.48,4.64,115.0
+All Nippon Airways,258,82.95,7.95,105.5
+Cathay Pacific Airways,744,59.54,6.17,121.0
+EVA Air,280,76.43,7.41,117.5
+Emirates,1349,39.29,4.68,131.0
+Japan Airlines,201,69.15,7.1,105.0
+Korean Air,187,65.24,6.49,118.0
+Qatar Airways,1624,72.6,7.2,104.0
+Singapore Airlines,972,64.4,6.54,115.0
+Turkish Airlines,1685,29.44,3.68,127.0

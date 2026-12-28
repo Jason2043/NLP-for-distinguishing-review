@@ -1,0 +1,5 @@
+cabin,reviews,recommended_pct,mean_rating,median_words
+Business Class,2104,66.44,6.65,123.0
+Economy Class,5502,46.98,5.18,113.0
+First Class,121,76.86,7.6,133.0
+Premium Economy,371,56.6,5.97,146.0

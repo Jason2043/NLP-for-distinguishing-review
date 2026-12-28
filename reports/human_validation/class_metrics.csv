@@ -1,0 +1,31 @@
+model,label,support,precision,recall,f1,pred_negative,pred_neutral,pred_positive
+VADER,negative,1,,0.0,0.0,0,1,0
+VADER,neutral,0,0.0,,,0,0,0
+VADER,positive,1,1.0,1.0,1.0,0,0,1
+Multinomial NB,negative,1,1.0,1.0,1.0,1,0,0
+Multinomial NB,neutral,0,,,,0,0,0
+Multinomial NB,positive,1,1.0,1.0,1.0,0,0,1
+Logistic regression,negative,1,,0.0,0.0,0,1,0
+Logistic regression,neutral,0,0.0,,,0,0,0
+Logistic regression,positive,1,1.0,1.0,1.0,0,0,1
+Linear SVM,negative,1,,0.0,0.0,0,1,0
+Linear SVM,neutral,0,0.0,,,0,0,0
+Linear SVM,positive,1,1.0,1.0,1.0,0,0,1
+Random forest,negative,1,,0.0,0.0,0,1,0
+Random forest,neutral,0,0.0,,,0,0,0
+Random forest,positive,1,1.0,1.0,1.0,0,0,1
+BERT,negative,1,,0.0,0.0,0,1,0
+BERT,neutral,0,0.0,,,0,0,0
+BERT,positive,1,1.0,1.0,1.0,0,0,1
+DistilBERT,negative,1,,0.0,0.0,0,1,0
+DistilBERT,neutral,0,0.0,,,0,0,0
+DistilBERT,positive,1,1.0,1.0,1.0,0,0,1
+DeBERTa-v3,negative,1,,0.0,0.0,0,1,0
+DeBERTa-v3,neutral,0,0.0,,,0,0,0
+DeBERTa-v3,positive,1,1.0,1.0,1.0,0,0,1
+Qwen zero-shot,negative,1,1.0,1.0,1.0,1,0,0
+Qwen zero-shot,neutral,0,,,,0,0,0
+Qwen zero-shot,positive,1,1.0,1.0,1.0,0,0,1
+Qwen three-shot,negative,1,1.0,1.0,1.0,1,0,0
+Qwen three-shot,neutral,0,,,,0,0,0
+Qwen three-shot,positive,1,1.0,1.0,1.0,0,0,1

@@ -1,0 +1,7 @@
+task,split,rows,features,zero_vectors,max_tokens,truncated,truncated_pct
+reviews,train,4967,50000,0,448,207,4.17
+reviews,validation,1064,50000,0,448,36,3.38
+reviews,test,1065,50000,0,448,42,3.94
+sentences,train,44608,50000,4,64,313,0.7
+sentences,validation,9177,50000,2,64,69,0.75
+sentences,test,9503,50000,4,64,70,0.74

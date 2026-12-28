@@ -1,0 +1,11 @@
+{
+  "version": "2.0.0",
+  "tasks": [{
+    "label": "AirlineIQ · Start application",
+    "type": "process",
+    "command": "${command:python.interpreterPath}",
+    "args": ["run_airline.py", "--open"],
+    "options": {"cwd": "${workspaceFolder}"},
+    "problemMatcher": []
+  }]
+}

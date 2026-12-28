@@ -1,0 +1,5 @@
+type_of_traveller,reviews,recommended_pct,mean_rating,median_words
+Business,1413,50.18,5.38,118.0
+Couple Leisure,1899,49.13,5.48,124.0
+Family Leisure,1550,46.71,5.13,116.5
+Solo Leisure,3236,59.33,6.08,114.0
